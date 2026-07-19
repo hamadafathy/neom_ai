@@ -1,0 +1,30 @@
+# --- Core (required) -------------------------------------------------------
+requests>=2.31
+python-dotenv>=1.0
+
+# --- API (recommended) -----------------------------------------------------
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+python-multipart>=0.0.9        # file uploads for /voice/enroll
+
+# --- Media: images, captions, video ---------------------------------------
+Pillow>=10.0                   # caption overlays + placeholder frames
+moviepy>=1.0.3                 # video composition (needs ffmpeg on PATH)
+imageio-ffmpeg>=0.4.9          # bundles an ffmpeg build for moviepy
+
+# --- Arabic text shaping (recommended for correct RTL captions) -----------
+arabic-reshaper>=3.0
+python-bidi>=0.4.2
+
+# --- Audio helpers ---------------------------------------------------------
+pydub>=0.25                    # concat/convert audio (needs ffmpeg)
+
+# --- Optional voice cloning (local, open source) --------------------------
+# Heavy; install only if you want fully-local cloning instead of a cloud API.
+# TTS>=0.22                    # Coqui XTTS-v2 voice cloning
+
+# Optional cloud voice cloning is via ElevenLabs (no extra package; REST only).
+# Optional cloud lip-sync is via D-ID (no extra package; REST only).
+# Optional local lip-sync: install SadTalker or Wav2Lip separately and point
+# SADTALKER_DIR / WAV2LIP_DIR at their checkouts.
